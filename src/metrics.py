@@ -1,3 +1,4 @@
+from sklearn.linear_model import LinearRegression
 from scipy import stats
 import numpy as np
 
@@ -36,3 +37,15 @@ def smoker_bp_difference(df):
     non_smokers = df.loc[df["smoker"] == "No", "systolic_bp"]
 
     return smokers.mean() - non_smokers.mean()
+
+
+def linear_regression(df):
+    """Beräknar linjär regression mellan ålder och blodtryck"""
+
+    X = df[["age"]]
+    y = df["systolic_bp"]
+
+    model = LinearRegression()
+    model.fit(X, y)
+
+    return model
